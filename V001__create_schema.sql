@@ -64,7 +64,7 @@ CREATE TABLE StudentProfile (
     FOREIGN KEY (status_id) REFERENCES StatusStudent(status_id)
 );
 
-CREATE TABLE Instructor_Profile (
+CREATE TABLE InstructorProfile (
     instructor_id INT IDENTITY(1, 1) PRIMARY KEY,
     person_id INT UNIQUE NOT NULL,
     hire_date DATE NOT NULL,
@@ -126,7 +126,7 @@ CREATE TABLE Room (
     CONSTRAINT UQ_building_room_number UNIQUE (building, room_number),
     PRIMARY KEY (section_id, instructor_id),
     FOREIGN KEY (section_id) REFERENCES CourseSection(section_id),
-    FOREIGN KEY (instructor_id) REFERENCES Instructor_Profile(instructor_id),
+    FOREIGN KEY (instructor_id) REFERENCES InstructorProfile(instructor_id),
     FOREIGN KEY (role_id) REFERENCES Role(role_id)
 );
 
@@ -138,7 +138,7 @@ CREATE TABLE ClassMeeting (
     start_time TIME NOT NULL,
     end_time TIME NOT NULL,
     FOREIGN KEY (section_id) REFERENCES CourseSection(section_id),
-    FOREIGN KEY (instructor_id) REFERENCES Instructor_Profile(instructor_id),
+    FOREIGN KEY (instructor_id) REFERENCES InstructorProfile(instructor_id),
     FOREIGN KEY (section_id, instructor_id) REFERENCES Room(section_id, instructor_id)
 );
 
@@ -224,7 +224,7 @@ CREATE TABLE Grade (
     CONSTRAINT UQ_grade_item_id_student_id UNIQUE (grade_item_id, student_id),
     FOREIGN KEY (grade_item_id) REFERENCES GradeItem(grade_item_id),
     FOREIGN KEY (student_id) REFERENCES StudentProfile(student_id),
-    FOREIGN KEY (grader_instructor_id) REFERENCES Instructor_Profile(instructor_id)
+    FOREIGN KEY (grader_instructor_id) REFERENCES InstructorProfile(instructor_id)
 );
 
 -- Add Constraints
