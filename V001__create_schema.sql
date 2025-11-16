@@ -116,8 +116,7 @@ CREATE TABLE CourseSection (
     FOREIGN KEY (delivery_mode_id) REFERENCES DeliveryMode(delivery_mode_id)
 );
 
-CREATE TABLE SectionInstructorRoom (
-    room_id INT IDENTITY(1, 1) PRIMARY KEY,
+CREATE TABLE Room (
     section_id INT NOT NULL,
     instructor_id INT NOT NULL,
     role_id INT NOT NULL,
@@ -125,7 +124,7 @@ CREATE TABLE SectionInstructorRoom (
     room_number NVARCHAR(20) NOT NULL,
     capacity INT,
     CONSTRAINT UQ_building_room_number UNIQUE (building, room_number),
-    -- PRIMARY KEY (section_id, instructor_id),
+    PRIMARY KEY (section_id, instructor_id),
     FOREIGN KEY (section_id) REFERENCES CourseSection(section_id),
     FOREIGN KEY (instructor_id) REFERENCES Instructor_Profile(instructor_id),
     FOREIGN KEY (role_id) REFERENCES Role(role_id)
@@ -134,12 +133,13 @@ CREATE TABLE SectionInstructorRoom (
 CREATE TABLE ClassMeeting (
     meeting_id INT IDENTITY(1, 1) PRIMARY KEY,
     section_id INT NOT NULL,
-    room_id INT,
+    instructor_id INT NOT NULL,
     day_of_week TINYINT NOT NULL,
     start_time TIME NOT NULL,
     end_time TIME NOT NULL,
     FOREIGN KEY (section_id) REFERENCES CourseSection(section_id),
-    FOREIGN KEY (room_id) REFERENCES SectionInstructorRoom(room_id)
+    FOREIGN KEY (instructor_id) REFERENCES Instructor_Profile(instructor_id),
+    FOREIGN KEY (section_id, instructor_id) REFERENCES Room(section_id, instructor_id)
 );
 
 CREATE TABLE StatusEnroll (
