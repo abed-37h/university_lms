@@ -1,5 +1,16 @@
 
-CREATE DATABASE University_LMS;
+IF NOT EXISTS (
+    SELECT name 
+    FROM sys.databases 
+    WHERE name = N'University_LMS'
+)
+BEGIN
+    CREATE DATABASE University_LMS;
+END
+GO
+
+USE University_LMS;
+GO
 
 CREATE TABLE Person (
     person_id INT IDENTITY(1, 1) PRIMARY KEY,
