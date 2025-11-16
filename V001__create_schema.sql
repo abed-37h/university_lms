@@ -226,3 +226,27 @@ CREATE TABLE Grade (
     FOREIGN KEY (student_id) REFERENCES StudentProfile(student_id),
     FOREIGN KEY (grader_instructor_id) REFERENCES Instructor_Profile(instructor_id)
 );
+
+-- Add Constraints
+
+ALTER TABLE Person 
+ADD CONSTRAINT CHK_email 
+    CHECK (email LIKE '%@%.%');
+
+ALTER TABLE StudentProfile
+ADD CONSTRAINT CHK_cohort_year
+    CHECK (cohort_year BETWEEN 1900 AND YEAR(GETDATE()) + 5);
+
+ALTER TABLE ClassMeeting
+ADD CONSTRAINT CHK_day_of_week
+    CHECK (day_of_week BETWEEN 1 AND 7),
+CONSTRAINT CHK_start_and_end_time
+    CHECK (end_time > start_time);
+
+ALTER TABLE GradeItem
+ADD CONSTRAINT CHK_weight_pct
+    CHECK (weight_pct IS NULL OR weight_pct BETWEEN 0 AND 100);
+
+ALTER TABLE Assignment
+ADD CONSTRAINT CHK_max_points
+    CHECK (max_points > 0);
